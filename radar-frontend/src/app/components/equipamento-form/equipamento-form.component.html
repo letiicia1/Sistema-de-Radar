@@ -1,0 +1,144 @@
+<div class="container">
+    <h2>{{ ehEdicao ? 'Editar' : 'Novo' }} Equipamento</h2>
+
+    <form [formGroup]="formulario" (ngSubmit)="salvar()">
+        
+        <div class="form-grid">
+            
+            <div class="campo" [class.has-error]="f['codigo'].invalid && (f['codigo'].dirty || f['codigo'].touched)">
+                <label>Código</label>
+                <input type="number" formControlName="codigo">
+                <span class="help-block" *ngIf="f['codigo'].hasError('required') && (f['codigo'].dirty || f['codigo'].touched)">
+                    Código é obrigatório.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['ativo'].invalid && (f['ativo'].dirty || f['ativo'].touched)">
+                <label>Ativo</label>
+                <select formControlName="ativo">
+                    <option [ngValue]="true">Sim</option>
+                    <option [ngValue]="false">Não</option>
+                </select>
+                <span class="help-block" *ngIf="f['ativo'].invalid && (f['ativo'].dirty || f['ativo'].touched)">
+                    Selecione uma opção.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['marca'].invalid && (f['marca'].dirty || f['marca'].touched)">
+                <label>Marca</label>
+                <input type="text" formControlName="marca">
+                <span class="help-block" *ngIf="f['marca'].invalid && (f['marca'].dirty || f['marca'].touched)">
+                    Marca é obrigatória.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['modelo'].invalid && (f['modelo'].dirty || f['modelo'].touched)">
+                <label>Modelo</label>
+                <input type="text" formControlName="modelo">
+                <span class="help-block" *ngIf="f['modelo'].invalid && (f['modelo'].dirty || f['modelo'].touched)">
+                    Modelo é obrigatório.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['local'].invalid && (f['local'].dirty || f['local'].touched)">
+                <label>Local</label>
+                <input type="text" formControlName="local">
+                <span class="help-block" *ngIf="f['local'].invalid && (f['local'].dirty || f['local'].touched)">
+                    Local é obrigatório.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['velocidadeLimite'].invalid && (f['velocidadeLimite'].dirty || f['velocidadeLimite'].touched)">
+                <label>Vel. Limite</label>
+                <input type="number" formControlName="velocidadeLimite">
+                <span class="help-block" *ngIf="f['velocidadeLimite'].invalid && (f['velocidadeLimite'].dirty || f['velocidadeLimite'].touched)">
+                    Informe a velocidade.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['tipo'].invalid && (f['tipo'].dirty || f['tipo'].touched)">
+                <label>Tipo</label>
+                <input type="text" formControlName="tipo">
+                <span class="help-block" *ngIf="f['tipo'].invalid && (f['tipo'].dirty || f['tipo'].touched)">
+                    Tipo é obrigatório.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['faixa'].invalid && (f['faixa'].dirty || f['faixa'].touched)">
+                <label>Faixa</label>
+                <input type="number" formControlName="faixa">
+                <span class="help-block" *ngIf="f['faixa'].invalid && (f['faixa'].dirty || f['faixa'].touched)">
+                    Informe a faixa.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['lacre'].invalid && (f['lacre'].dirty || f['lacre'].touched)">
+                <label>Lacre</label>
+                <input type="text" formControlName="lacre">
+                <span class="help-block" *ngIf="f['lacre'].invalid && (f['lacre'].dirty || f['lacre'].touched)">
+                    Lacre é obrigatório.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['dataAfericao'].invalid && (f['dataAfericao'].dirty || f['dataAfericao'].touched)">
+                <label>Data Aferição</label>
+                <input type="date" formControlName="dataAfericao">
+                <span class="help-block" *ngIf="f['dataAfericao'].invalid && (f['dataAfericao'].dirty || f['dataAfericao'].touched)">
+                    Data inválida.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['numeroInmetro'].invalid && (f['numeroInmetro'].dirty || f['numeroInmetro'].touched)">
+                <label>Num. Inmetro</label>
+                <input type="number" formControlName="numeroInmetro">
+                <span class="help-block" *ngIf="f['numeroInmetro'].invalid && (f['numeroInmetro'].dirty || f['numeroInmetro'].touched)">
+                    Número obrigatório.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['dataRegistroInmetro'].invalid && (f['dataRegistroInmetro'].dirty || f['dataRegistroInmetro'].touched)">
+                <label>Data Reg. Inmetro</label>
+                <input type="date" formControlName="dataRegistroInmetro">
+                <span class="help-block" *ngIf="f['dataRegistroInmetro'].invalid && (f['dataRegistroInmetro'].dirty || f['dataRegistroInmetro'].touched)">
+                    Data inválida.
+                </span>
+            </div>
+            
+            <div class="campo" [class.has-error]="f['integradorId'].invalid && (f['integradorId'].dirty || f['integradorId'].touched)">
+                <label>Integrador</label>
+                <select formControlName="integradorId">
+                    <option [ngValue]="null" disabled>Selecione...</option>
+                    <option *ngFor="let item of listaIntegradores" [ngValue]="item.id">
+                        {{ item.nome }}
+                    </option>
+                </select>
+                <span class="help-block" *ngIf="f['integradorId'].invalid && (f['integradorId'].dirty || f['integradorId'].touched)">
+                    Selecione um integrador.
+                </span>
+            </div>
+
+            <div class="campo" [class.has-error]="f['municipioId'].invalid && (f['municipioId'].dirty || f['municipioId'].touched)">
+                <label>Município</label>
+                <select formControlName="municipioId">
+                    <option [ngValue]="null" disabled>Selecione...</option>
+                    <option *ngFor="let item of listaMunicipios" [ngValue]="item.id">
+                        {{ item.descricao }}
+                    </option>
+                </select>
+                <span class="help-block" *ngIf="f['municipioId'].invalid && (f['municipioId'].dirty || f['municipioId'].touched)">
+                    Selecione um município.
+                </span>
+            </div>
+
+        </div>
+
+         <div *ngIf="mensagem" class="alert-box">
+            {{ mensagem }}
+        </div>
+
+        <div class="botoes-acao">
+            <button type="button" class="btn-cancelar" (click)="cancelar()">Cancelar</button>
+            <button type="submit" class="btn-salvar">Salvar</button>
+        </div>
+    </form>
+</div>

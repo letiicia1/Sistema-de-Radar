@@ -1,0 +1,103 @@
+
+<div class="container">
+   
+    <nav class="navbar">
+  <div class="nav-brand">Sistema Radar</div>
+  
+  <ul class="nav-links">
+    <li>
+      <a routerLink="/equipamentos-listar" routerLinkActive="active">
+        Gerenciar Equipamentos
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/fluxos/pesquisa" routerLinkActive="active">
+        Pesquisar Fluxos
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/fluxos/analise" routerLinkActive="active">
+        Análise de Fluxos
+      </a>
+    </li>
+  </ul>
+
+<button routerLink="/login" class="btn-logout">Sair</button>
+</nav>
+  <div class="header-section">
+  </div>
+
+  <form [formGroup]="filtroForm" (ngSubmit)="aoPesquisar()" class="card-filtro">
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label>Data Início</label>
+        <input type="date" formControlName="dataInicio" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Data Fim</label>
+        <input type="date" formControlName="dataFim" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Hora Início</label>
+        <input type="time" formControlName="horaInicio" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Hora Fim</label>
+        <input type="time" formControlName="horaFim" class="form-control">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Cód. Equipamento</label>
+        <input type="text" formControlName="codigo" placeholder="Ex: EQ01" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Faixa</label>
+        <input type="number" formControlName="faixa" placeholder="1" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Placa</label>
+        <input type="text" formControlName="placa" placeholder="ABC-1234" class="form-control">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn-primary">Pesquisar</button>
+      <button type="button" (click)="limpar()" class="btn-secondary">Limpar</button>
+    </div>
+  </form>
+
+  <div *ngIf="mensagem" class="alert-box">
+    {{ mensagem }}
+  </div>
+
+  <div class="table-container" *ngIf="resultados.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Hora</th>
+          <th>Equipamento</th>
+          <th>Faixa</th>
+          <th>Placa</th>
+          <th>Velocidade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of resultados">
+          <td>{{ item.data | date:'dd/MM/yyyy' }}</td>
+          <td>{{ item.hora }}</td>
+          <td>{{ item.equipamento?.codigo || '-' }}</td>
+          <td>{{ item.equipamento?.faixa || '-' }}</td>
+          <td>{{ item.placa }}</td>
+          <td>{{ item.velMed }} km/h</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="legenda-tabela">Exibindo os últimos {{ resultados.length }} resultados.</p>
+  </div>
+</div>

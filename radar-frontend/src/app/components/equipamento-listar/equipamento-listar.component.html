@@ -1,0 +1,134 @@
+
+<div class="container">
+   
+     <nav class="navbar">
+  <div class="nav-brand">Sistema Radar</div>
+  
+  <ul class="nav-links">
+    <li>
+      <a routerLink="/equipamentos-listar" routerLinkActive="active">
+        Gerenciar Equipamentos
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/fluxos/pesquisa" routerLinkActive="active">
+        Pesquisar Fluxos
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/fluxos/analise" routerLinkActive="active">
+        Análise de Fluxos
+      </a>
+    </li>
+  </ul>
+
+<button routerLink="/login" class="btn-logout">Sair</button>
+</nav>
+    <div class="header-actions">
+        <div class="search-bar">
+            <div class="filters" [formGroup]="filtroForm">
+                
+                <div class="form-group">
+                    <label for="codigo">Código</label>
+                    <input type="text" id="codigo" formControlName="codigo" placeholder="Ex: 123">
+                </div>
+
+                <div class="form-group">
+                    <label for="faixa">Faixa</label>
+                    <input type="text" id="faixa" formControlName="faixa" placeholder="Ex: A-Z">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" formControlName="status">
+                        <option value="todos">Todos</option>
+                        <option value="ativo">Ativo</option>
+                        <option value="inativo">Inativo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="integrador">Integrador</label>
+                    <input type="text" id="integrador" formControlName="integrador" placeholder="Ex: Integrador X">
+                </div>
+
+                <div class="search-buttons">
+                    <button class="btn-pesquisar" (click)="pesquisar(filtroForm.value)">Pesquisar</button>
+                    <button class="btn-limpar" (click)="limparFiltros()">Limpar</button>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-cadastrar" [routerLink]="['/equipamentos-listar/novo']">+ Novo Equipamento</button>
+    </div>
+
+    <div class="table-responsive">
+        <table *ngIf="listaEquipamentos">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Faixa</th>
+                    <th>Tipo</th>
+                    <th>Ativo</th> 
+                    <th>Local</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Vel. Limite</th>
+                    <th>Data Aferição</th>
+                    <th>Lacre</th>
+                    <th>Data Reg. Inmetro</th>
+                    <th>Num. Inmetro</th>
+                    <th>Integrador</th>
+                    <th>Ações</th> 
+                </tr>
+            </thead>
+            <tbody id="lista-equipamentos">
+                <tr class = "table" *ngFor="let item of listaEquipamentos">
+                    <td>{{ item.codigo }}</td>
+                    <td>{{ item.faixa }}</td>
+                    <td>{{ item.tipo }}</td>
+                    
+                    <td>
+                        <span [class.status-ativo]="item.ativo" [class.status-inativo]="!item.ativo">
+                            {{ item.ativo ? 'Sim' : 'Não' }}
+                        </span>
+                    </td>
+                    
+                    <td>{{ item.local }}</td>
+                    <td>{{ item.marca }}</td>
+                    <td>{{ item.modelo }}</td>
+                    <td>{{ item.velocidadeLimite }} km/h</td>
+                    
+                    <td>{{ item.dataAfericao | date: 'dd/MM/yyyy' }}</td>
+                    <td>{{ item.lacre }}</td>
+                    <td>{{ item.dataRegistroInmetro | date: 'dd/MM/yyyy' }}</td>
+                    <td>{{ item.numeroInmetro }}</td>
+                    
+                    <td>{{ item.integrador?.nome || 'N/A' }}</td>
+
+                    <td class="coluna-acoes">
+                        <button class="btn-acao btn-editar" [routerLink]="['/equipamentos-listar/editar', item.id]">
+                            Editar
+                        </button>
+                        
+                        <button class="btn-acao btn-excluir" (click)="excluir(item.id)">
+                            Excluir
+                        </button>
+                    </td>
+                </tr>
+
+                 <div *ngIf="mensagem" class="alert-box">
+    {{ mensagem }}
+  </div>
+
+                <tr *ngIf="listaEquipamentos.length === 0">
+                    <td colspan="20" style="text-align: center; padding: 20px;" class = "alert-box">
+                        Nenhum equipamento encontrado.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

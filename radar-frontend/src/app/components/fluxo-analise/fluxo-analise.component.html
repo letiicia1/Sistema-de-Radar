@@ -1,0 +1,90 @@
+
+<div class="container">
+      <nav class="navbar">
+  <div class="nav-brand">Sistema Radar</div>
+  
+  <ul class="nav-links">
+    <li>
+      <a routerLink="/equipamentos-listar" routerLinkActive="active">
+        Gerenciar Equipamentos
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/fluxos/pesquisa" routerLinkActive="active">
+        Pesquisar Fluxos
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/fluxos/analise" routerLinkActive="active">
+        Análise de Fluxos
+      </a>
+    </li>
+  </ul>
+
+<button routerLink="/login" class="btn-logout">Sair</button>
+</nav>
+
+  <div class="header-section">
+  </div>
+
+  <form [formGroup]="filtroForm" (ngSubmit)="gerarRelatorio()" class="card-filtro">
+    <h3>Filtros de Período</h3>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="dataInicio">Data Início:</label>
+        <input 
+          type="date" 
+          id="dataInicio" 
+          formControlName="dataInicio"
+          class="form-control"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="dataFim">Data Fim:</label>
+        <input 
+          type="date" 
+          id="dataFim" 
+          formControlName="dataFim"
+          class="form-control"
+        >
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-search"></i> Filtrar
+        </button>
+
+        <button type="button" (click)="limparFiltros()" class="btn-secondary">
+          Limpar Filtros
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div *ngIf="mensagem" class="alert-box">
+    {{ mensagem }}
+  </div>
+
+  <div class="table-container" *ngIf="relatorio.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Código Equipamento</th>
+          <th>Localização</th>
+          <th class="text-right">Total de Fluxos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of relatorio">
+          <td><strong>{{ item.equipamento?.codigo || 'N/A' }}</strong></td>
+          <td>{{ item.equipamento?.local || '-' }}</td>
+          <td class="text-right destaque-numero">{{ item.quantidade_fluxos }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
